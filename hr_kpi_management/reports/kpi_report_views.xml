@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- KPI Report Tree View -->
+        <record id="view_kpi_report_tree" model="ir.ui.view">
+            <field name="name">kpi.report.tree</field>
+            <field name="model">kpi.report</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="KPI Analysis" 
+                      decoration-success="achievement_level=='exceeds_target'" 
+                      decoration-info="achievement_level=='meets_target'"
+                      decoration-warning="achievement_level=='below_target'"
+                      decoration-danger="achievement_level=='below_baseline'">
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <field name="metric_name"/>
+                    <field name="period_start"/>
+                    <field name="target_value"/>
+                    <field name="actual_value"/>
+                    <field name="variance"/>
+                    <field name="score_percentage" widget="percentage"/>
+                    <field name="achievement_level" widget="badge"/>
+                    <field name="state" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- KPI Report Pivot View -->
+        <record id="view_kpi_report_pivot" model="ir.ui.view">
+            <field name="name">kpi.report.pivot</field>
+            <field name="model">kpi.report</field>
+            <field name="arch" type="xml">
+                <pivot string="KPI Analysis">
+                    <field name="department_id" type="row"/>
+                    <field name="employee_id" type="row"/>
+                    <field name="period_start" type="col" interval="month"/>
+                    <field name="score_percentage" type="measure"/>
+                    <field name="actual_value" type="measure"/>
+                    <field name="variance" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- KPI Report Graph View -->
+        <record id="view_kpi_report_graph" model="ir.ui.view">
+            <field name="name">kpi.report.graph</field>
+            <field name="model">kpi.report</field>
+            <field name="arch" type="xml">
+                <graph string="KPI Performance Trends" type="line">
+                    <field name="period_start" type="row" interval="month"/>
+                    <field name="score_percentage" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- KPI Report Search View -->
+        <record id="view_kpi_report_search" model="ir.ui.view">
+            <field name="name">kpi.report.search</field>
+            <field name="model">kpi.report</field>
+            <field name="arch" type="xml">
+                <search string="Search KPI Analysis">
+                    <field name="employee_id"/>
+                    <field name="department_id"/>
+                    <field name="metric_name"/>
+                    <field name="period_start"/>
+                    <separator/>
+                    <filter string="Exceeds Target" name="exceeds_target" domain="[('achievement_level', '=', 'exceeds_target')]"/>
+                    <filter string="Meets Target" name="meets_target" domain="[('achievement_level', '=', 'meets_target')]"/>
+                    <filter string="Below Target" name="below_target" domain="[('achievement_level', '=', 'below_target')]"/>
+                    <filter string="Below Baseline" name="below_baseline" domain="[('achievement_level', '=', 'below_baseline')]"/>
+                    <separator/>
+                    <filter string="This Month" name="this_month" 
+                            domain="[('period_start', '&gt;=', (context_today() - relativedelta(day=1)).strftime('%Y-%m-%d')),
+                                     ('period_start', '&lt;', (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="This Quarter" name="this_quarter" 
+                            domain="[('period_start', '&gt;=', (context_today() - relativedelta(month=(context_today().month-1)//3*3+1, day=1)).strftime('%Y-%m-%d')),
+                                     ('period_start', '&lt;', (context_today() + relativedelta(months=3-(context_today().month-1)%3, day=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="This Year" name="this_year" domain="[('period_year', '=', context_today().year)]"/>
+                    <separator/>
+                    <filter string="Validated" name="validated" domain="[('state', '=', 'validated')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Employee" name="group_by_employee" context="{'group_by': 'employee_id'}"/>
+                        <filter string="Department" name="group_by_department" context="{'group_by': 'department_id'}"/>
+                        <filter string="Job Position" name="group_by_job" context="{'group_by': 'job_id'}"/>
+                        <filter string="Metric" name="group_by_metric" context="{'group_by': 'metric_name'}"/>
+                        <filter string="Achievement Level" name="group_by_achievement" context="{'group_by': 'achievement_level'}"/>
+                        <filter string="Period" name="group_by_period" context="{'group_by': 'period_start:month'}"/>
+                        <filter string="Year" name="group_by_year" context="{'group_by': 'period_year'}"/>
+                        <filter string="Quarter" name="group_by_quarter" context="{'group_by': 'period_quarter'}"/>
+                        <filter string="State" name="group_by_state" context="{'group_by': 'state'}"/>
+                        <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- KPI Report Action -->
+        <record id="action_kpi_report" model="ir.actions.act_window">
+            <field name="name">KPI Analysis Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">kpi.report</field>
+            <field name="view_mode">list,pivot,graph</field>
+            <field name="context">{'search_default_this_year': 1, 'search_default_validated': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No KPI data to analyze yet!
+                </p>
+                <p>
+                    This report shows comprehensive KPI analysis including performance trends,
+                    achievement levels, and variance analysis across employees and departments.
+                </p>
+            </field>
+        </record>
+
+        <!-- KPI Dashboard Action -->
+        <record id="action_kpi_dashboard" model="ir.actions.act_window">
+            <field name="name">KPI Dashboard</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">kpi.report</field>
+            <field name="view_mode">pivot,graph,list</field>
+            <field name="context">{
+                'search_default_this_month': 1,
+                'search_default_group_by_department': 1,
+                'search_default_group_by_achievement': 1
+            }</field>
+        </record>
+
+        <!-- Employee Performance Report Action -->
+        <record id="action_employee_performance_report" model="ir.actions.act_window">
+            <field name="name">Employee Performance Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">kpi.report</field>
+            <field name="view_mode">list,graph,pivot</field>
+            <field name="context">{
+                'search_default_this_quarter': 1,
+                'search_default_group_by_employee': 1,
+                'search_default_group_by_period': 1
+            }</field>
+        </record>
+
+        <!-- Department Performance Report Action -->
+        <record id="action_department_performance_report" model="ir.actions.act_window">
+            <field name="name">Department Performance Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">kpi.report</field>
+            <field name="view_mode">pivot,graph,list</field>
+            <field name="context">{
+                'search_default_this_quarter': 1,
+                'search_default_group_by_department': 1,
+                'search_default_group_by_metric': 1
+            }</field>
+        </record>
+
+        <!-- Add menu items under Reports -->
+        <menuitem id="menu_kpi_analysis_report" 
+                  name="KPI Analysis" 
+                  parent="menu_kpi_reports" 
+                  action="action_kpi_report" 
+                  sequence="10"/>
+
+        <menuitem id="menu_kpi_dashboard" 
+                  name="KPI Dashboard" 
+                  parent="menu_kpi_reports" 
+                  action="action_kpi_dashboard" 
+                  sequence="5"/>
+
+        <menuitem id="menu_employee_performance_report" 
+                  name="Employee Performance" 
+                  parent="menu_kpi_reports" 
+                  action="action_employee_performance_report" 
+                  sequence="20"/>
+
+        <menuitem id="menu_department_performance_report" 
+                  name="Department Performance" 
+                  parent="menu_kpi_reports" 
+                  action="action_department_performance_report" 
+                  sequence="30"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Main Menu -->
+        <menuitem id="menu_kpi_management_root" 
+                  name="KPI Management" 
+                  sequence="85"
+                  web_icon="hr_kpi_management,static/description/icon.png"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_kpi_management_config" 
+                  name="Configuration" 
+                  parent="menu_kpi_management_root" 
+                  sequence="100"
+                  groups="hr_kpi_management.group_kpi_admin"/>
+
+        <!-- KPI Metrics Menu -->
+        <menuitem id="menu_kpi_metric" 
+                  name="KPI Metrics" 
+                  parent="menu_kpi_management_config" 
+                  action="action_kpi_metric" 
+                  sequence="10"/>
+
+        <!-- KPI Templates Menu -->
+        <menuitem id="menu_kpi_template" 
+                  name="KPI Templates" 
+                  parent="menu_kpi_management_config" 
+                  action="action_kpi_template" 
+                  sequence="20"/>
+
+        <!-- KPI Records Menu -->
+        <menuitem id="menu_kpi_record" 
+                  name="KPI Records" 
+                  parent="menu_kpi_management_root" 
+                  action="action_kpi_record" 
+                  sequence="10"
+                  groups="hr_kpi_management.group_kpi_manager"/>
+
+        <!-- My KPI Records Menu -->
+        <menuitem id="menu_my_kpi_record" 
+                  name="My KPI Records" 
+                  parent="menu_kpi_management_root" 
+                  action="action_my_kpi_record" 
+                  sequence="5"
+                  groups="hr_kpi_management.group_kpi_employee"/>
+
+        <!-- Reports Menu -->
+        <menuitem id="menu_kpi_reports" 
+                  name="Reports" 
+                  parent="menu_kpi_management_root" 
+                  sequence="90"
+                  groups="hr_kpi_management.group_kpi_manager"/>
+
+    </data>
+</odoo>

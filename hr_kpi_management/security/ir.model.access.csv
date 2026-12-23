@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kpi_metric_employee,access_kpi_metric_employee,model_kpi_metric,group_kpi_employee,1,0,0,0
+access_kpi_metric_manager,access_kpi_metric_manager,model_kpi_metric,group_kpi_manager,1,0,0,0
+access_kpi_metric_admin,access_kpi_metric_admin,model_kpi_metric,group_kpi_admin,1,1,1,1
+access_kpi_record_employee,access_kpi_record_employee,model_kpi_record,group_kpi_employee,1,0,0,0
+access_kpi_record_manager,access_kpi_record_manager,model_kpi_record,group_kpi_manager,1,1,1,0
+access_kpi_record_admin,access_kpi_record_admin,model_kpi_record,group_kpi_admin,1,1,1,1
+access_kpi_template_employee,access_kpi_template_employee,model_kpi_template,group_kpi_employee,1,0,0,0
+access_kpi_template_manager,access_kpi_template_manager,model_kpi_template,group_kpi_manager,1,0,0,0
+access_kpi_template_admin,access_kpi_template_admin,model_kpi_template,group_kpi_admin,1,1,1,1

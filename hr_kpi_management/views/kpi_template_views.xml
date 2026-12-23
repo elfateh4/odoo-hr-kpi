@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- KPI Template Tree View -->
+        <record id="view_kpi_template_tree" model="ir.ui.view">
+            <field name="name">kpi.template.tree</field>
+            <field name="model">kpi.template</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list string="KPI Templates">
+                    <field name="name"/>
+                    <field name="kpi_count"/>
+                    <field name="job_count"/>
+                    <field name="department_count"/>
+                    <field name="employee_count"/>
+                    <field name="active"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- KPI Template Form View -->
+        <record id="view_kpi_template_form" model="ir.ui.view">
+            <field name="name">kpi.template.form</field>
+            <field name="model">kpi.template</field>
+            <field name="arch" type="xml">
+                <form string="KPI Template">
+                    <header>
+                        <button name="action_assign_to_employees" string="Assign to Employees" type="object" 
+                                class="oe_highlight" groups="hr_kpi_management.group_kpi_manager"/>
+                        <button name="action_view_kpi_records" string="View KPI Records" type="object"/>
+                        <field name="active" widget="boolean_toggle"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Template Name"/>
+                            </h1>
+                        </div>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="action_view_kpi_records" icon="fa-line-chart">
+                                <field string="KPI Records" name="employee_count" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="kpi_count" readonly="1"/>
+                                <field name="job_count" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="department_count" readonly="1"/>
+                                <field name="employee_count" readonly="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description" placeholder="Describe what this template is used for..."/>
+                            </page>
+                            <page string="KPI Metrics">
+                                <field name="kpi_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="target_value"/>
+                                        <field name="unit"/>
+                                        <field name="weight"/>
+                                        <field name="frequency"/>
+                                        <field name="active"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="target_value"/>
+                                                <field name="unit"/>
+                                                <field name="weight"/>
+                                            </group>
+                                            <group>
+                                                <field name="baseline"/>
+                                                <field name="frequency"/>
+                                                <field name="active"/>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <field name="description"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="Job Positions">
+                                <field name="job_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="department_id"/>
+                                        <field name="no_of_employee"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Departments">
+                                <field name="department_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="manager_id"/>
+                                        <field name="parent_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- KPI Template Kanban View -->
+        <record id="view_kpi_template_kanban" model="ir.ui.view">
+            <field name="name">kpi.template.kanban</field>
+            <field name="model">kpi.template</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="kpi_count"/>
+                    <field name="employee_count"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                        </div>
+                                        <div class="o_kanban_manage_button_section">
+                                            <a class="o_kanban_manage_toggle_button" href="#">
+                                                <i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <span class="o_kanban_record_subtitle">KPIs: </span>
+                                                <strong><field name="kpi_count"/></strong>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="o_kanban_record_subtitle">Employees: </span>
+                                                <strong><field name="employee_count"/></strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_manage_button_section o_kanban_manage_view">
+                                        <button class="btn btn-primary btn-sm" name="action_assign_to_employees" type="object">Assign KPIs</button>
+                                        <button class="btn btn-secondary btn-sm" name="action_view_kpi_records" type="object">View Records</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- KPI Template Search View -->
+        <record id="view_kpi_template_search" model="ir.ui.view">
+            <field name="name">kpi.template.search</field>
+            <field name="model">kpi.template</field>
+            <field name="arch" type="xml">
+                <search string="Search KPI Templates">
+                    <field name="name"/>
+                    <field name="kpi_ids"/>
+                    <field name="job_ids"/>
+                    <field name="department_ids"/>
+                    <separator/>
+                    <filter string="Active" name="active" domain="[('active', '=', 'true')]"/>
+                    <filter string="Inactive" name="inactive" domain="[('active', '=', 'false')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- KPI Template Action -->
+        <record id="action_kpi_template" model="ir.actions.act_window">
+            <field name="name">KPI Templates</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">kpi.template</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first KPI Template!
+                </p>
+                <p>
+                    KPI Templates allow you to define sets of KPIs that can be applied to specific job positions or departments.
+                    This makes it easy to standardize performance evaluation across your organization.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
